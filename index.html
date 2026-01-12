@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ricky ❤️ Usi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #2b1055, #7597de);
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fade 1.2s ease;
+}
+
+body.dark .card {
+  background: #1f1f2e;
+  color: #fff;
+}
+
+h1 { color: #ff3f7f; }
+body.dark h1 { color: #ff9ad5; }
+
+button {
+  margin: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  background: #ff3f7f;
+  color: white;
+}
+
+.hidden { display: none; }
+
+#noBtn { position: absolute; }
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c2b0c3a1e.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="text"></h1>
+
+  <p>Untuk Usi Susilawati 💕</p>
+  <p>Dari Muhamad Ricky Fadilah</p>
+
+  <p><strong id="days"></strong></p>
+
+  <button onclick="toggleMusic()">🎵 Play / Pause</button>
+  <button onclick="toggleDark()">🌙 Mode Malam</button>
+
+  <p>Kamu sayang Ricky nggak? 🥺</p>
+  <button onclick="yes()">Sayang 💖</button>
+  <button id="noBtn" onmouseover="kabur()">Nggak 🙈</button>
+
+  <div id="result" class="hidden"></div>
+</div>
+
+<script>
+/* Typewriter */
+const text = "Hai Usi 💖";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    document.getElementById("text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 100);
+  }
+}
+type();
+
+/* Music */
+const music = document.getElementById("music");
+function toggleMusic() {
+  music.paused ? music.play() : music.pause();
+}
+
+/* Dark mode */
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+/* Tombol kabur */
+function kabur() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * 200 + "px";
+  btn.style.top = Math.random() * 200 + "px";
+}
+
+/* Jawaban iya */
+function yes() {
+  const r = document.getElementById("result");
+  r.classList.remove("hidden");
+  r.innerHTML = "Aku juga sayang kamu Usi 💖<br>Terima kasih sudah hadir di hidupku 🥰";
+}
+
+/* Hari bersama */
+const start = new Date("2024-01-01");
+const now = new Date();
+const diff = Math.floor((now - start) / (1000*60*60*24));
+document.getElementById("days").innerText =
+  "Kita sudah bersama " + diff + " hari 💕";
+
+/* Hati melayang */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random()*3+3) + "s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}, 600);
+</script>
+
+</body>
+</html>
